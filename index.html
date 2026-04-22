@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>经纬度距离计算工具</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 30px;
+    }
+    .card {
+      max-width: 420px;
+      margin: auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    }
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #555;
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #409eff;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #337ecc;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>经纬度距离计算</h2>
+
+    <label>点 A 纬度</label>
+    <input id="lat1" placeholder="例如：22.671276" />
+
+    <label>点 A 经度</label>
+    <input id="lon1" placeholder="例如：114.052637" />
+
+    <label>点 B 纬度</label>
+    <input id="lat2" placeholder="例如：22.67643" />
+
+    <label>点 B 经度</label>
+    <input id="lon2" placeholder="例如：114.05937" />
+
+    <button onclick="calc()">计算距离</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function toRad(deg) {
+      return deg * Math.PI / 180;
+    }
+
+    function calc() {
+      const lat1 = parseFloat(document.getElementById('lat1').value);
+      const lon1 = parseFloat(document.getElementById('lon1').value);
+      const lat2 = parseFloat(document.getElementById('lat2').value);
+      const lon2 = parseFloat(document.getElementById('lon2').value);
+
+      if (isNaN(lat1) || isNaN(lon1) || isNaN(lat2) || isNaN(lon2)) {
+        document.getElementById('result').innerText = '请输入完整有效的经纬度';
+        return;
+      }
+
+      const R = 6378137; // 地球半径（米）
+
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+      const c = 2 * Math.asin(Math.sqrt(a));
+      const distance = R * c;
+
+      document.getElementById('result').innerText = `两点距离约为：${distance.toFixed(2)} 米`;
+    }
+  </script>
+</body>
+</html>
